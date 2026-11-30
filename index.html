@@ -1480,9 +1480,9 @@
         ];
         const MENU = {
             "Gelatos": [
-                { n: "Copinho P", d: "Gelato artesanal no copinho, com os sabores da vitrine.", p: 18.99, e: "🍨", img: "copinho-p.jpg" },
-                { n: "Copinho M", d: "Mais gelato para misturar sabores.", p: 21.99, e: "🍨", img: "copinho-m.jpg" },
-                { n: "Copinho G", d: "O maior copinho, com até 3 sabores.", p: 25.99, e: "🍧", img: "copinho-g.jpg" },
+                { n: "Copinho P", d: "Gelato artesanal no copinho, com os sabores da vitrine.", p: 18.99, e: "🍧", img: "img/copinho-p.jpeg" },
+                { n: "Copinho M", d: "Mais gelato para misturar sabores.", p: 21.99, e: "🍨", img: "img/copinho-m.jpeg" },
+                { n: "Copinho G", d: "O maior copinho, com até 3 sabores.", p: 25.99, e: "🍨", img: "img/copinho-g.jpeg" },
                 { n: "Para viagem", d: "Pote para levar o gelato para casa, nos tamanhos M e G.", p: 64.99, e: "🥡", img: "viagem.jpg" }
             ],
             "Cascão": [
@@ -1491,20 +1491,20 @@
             ],
             "Sobremesas": [
                 { n: "Waffle", d: "Massa artesanal, uma bola de gelato, chantilly, morangos e Kit Kat picado.", p: 39.99, e: "🧇", img: "waffle.jpg" },
-                { n: "Bela Vulcão", d: "Bolo caseiro de cenoura com calda cremosa de brigadeiro e granulado belga, com dois sabores de gelato.", p: 34.99, e: "🌋", img: "vulcao.jpg" },
-                { n: "BelaPetit", d: "Bolo de chocolate com recheio cremoso, dois sabores de gelato, morango e calda de brigadeiro Belari.", p: 29.99, e: "🍫", img: "belapetit.jpg" },
-                { n: "Bela Brownie", d: "Brownie com nozes molhadinho, bola de gelato de doce de leite, chantilly e calda de brigadeiro.", p: 29.99, e: "🍫", img: "brownie.jpg" },
-                { n: "Cocada Maçaricada", d: "Cocada cremosa maçaricada na hora, com dois sabores de gelato.", p: 29.99, e: "🥥", img: "cocada.jpg" },
+                { n: "Bela Vulcão", d: "Bolo caseiro de cenoura com calda cremosa de brigadeiro e granulado belga, com dois sabores de gelato.", p: 34.99, e: "🌋", img: "img/vulcao.jpeg" },
+                { n: "BelaPetit", d: "Bolo de chocolate com recheio cremoso, dois sabores de gelato, morango e calda de brigadeiro Belari.", p: 29.99, e: "🍫", img: "img/belapetit.jpeg" },
+                { n: "Bela Brownie", d: "Brownie com nozes molhadinho, bola de gelato de doce de leite, chantilly e calda de brigadeiro.", p: 29.99, e: "🍫", img: "img/brownie.jpeg" },
+                { n: "Cocada Maçaricada", d: "Cocada cremosa maçaricada na hora, com dois sabores de gelato.", p: 29.99, e: "🥥", img: "img/cocada.jpeg" },
                 { n: "Bela Taça", d: "Taça com brownie, morangos, farofa Belari, dois sabores de gelato e caldas.", p: 44.99, e: "🍨", img: "taca.jpg" },
-                { n: "Banana Split", d: "Banana, gelato, calda de brigadeiro e doce de leite, chantilly fresco, farofa de nozes e cereja.", p: 49.99, e: "🍌", img: "banana-split.jpg" },
-                { n: "Taça Ninho", d: "Doce de leite viçoso e ninho, trufa de leite ninho, 2 sabores de gelato e chantilly.", p: 34.99, e: "🥛", img: "taca-ninho.jpg" }
+                { n: "Banana Split", d: "Banana, gelato, calda de brigadeiro e doce de leite, chantilly fresco, farofa de nozes e cereja.", p: 49.99, e: "🍌", img: "img/split.png" },
+                { n: "Taça Ninho", d: "Doce de leite viçoso e ninho, trufa de leite ninho, 2 sabores de gelato e chantilly.", p: 34.99, e: "🥛", img: "img/ninho.png" }
             ],
             "Shakes e cremô": [
-                { n: "Bela Milk", d: "Milk shake cremoso com gelato artesanal e chantilly. Morango, doce de leite, Ovomaltine ou Oreo.", p: 29.99, e: "🥤", img: "milk.jpg" },
+                { n: "Bela Milk", d: "Milk shake cremoso com gelato artesanal e chantilly. Morango, doce de leite, Ovomaltine ou Oreo.", p: 29.99, e: "🥤", img: "img/milk.png" },
                 { n: "Belari Cremô", d: "Copo cremoso em 5 sabores, como Amarena, Torta de limão e Ninho com Nutella.", p: 19.99, e: "🥤", img: "cremo.jpg" }
             ],
             "Fondue": [
-                { n: "Fondue", d: "4 opções de calda e 5 acompanhamentos: marshmallow, uva, morango, canudinho Belari e brownie.", p: 59.99, e: "🫕", img: "fondue.jpg" }
+                { n: "Fondue", d: "4 opções de calda e 5 acompanhamentos: marshmallow, uva, morango, canudinho Belari e brownie.", p: 59.99, e: "🫕", img: "img/fondue.jpeg" }
             ]
         };
         /* hours: all=[abre,fecha] todos os dias | wk=Seg-Sáb, sun=Domingo */
@@ -1632,8 +1632,7 @@
                 const c = document.createElement("article"); c.className = "card glass reveal in"; c.style.transitionDelay = (i * .05) + "s";
                 c.innerHTML = `
       <div class="ph"><span>${it.e}</span>
-        <img src="img/${it.img}" alt="${it.n} - Belari Gelato Artesanal Osasco" loading="lazy" onerror="this.remove()">
-        <span class="tag glass">no iFood</span></div>
+        <img src="${it.img}" alt="${it.n} - Belari Gelato Artesanal Osasco" loading="lazy" onerror="this.remove()">        <span class="tag glass">no iFood</span></div>
       <div class="body"><h3>${it.n}</h3><p>${it.d}</p>
         <div class="row">${SHOW_PRICES ? `<span class="price">${money(it.p)}</span>` : `<span style="font-size:.8rem;color:var(--muted)">Preço no iFood</span>`}
         <button class="mini">Pedir no iFood</button></div></div>`;
