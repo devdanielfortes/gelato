@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <!--
-  PROPOSTA DE SITE - Belari Gelato Artesanal (unidade Osasco)
-  Material de proposta/demonstração, ainda não oficial. Antes de publicar, alinhe com a empresa.
+  PROPOSTA DE SITE - Belari Gelato Artesanal (unidade Osasco + rede de lojas)
+  Material de proposta/demonstração, ainda não oficial. Alinhe com a Belari antes de publicar.
  
-  CHECKLIST ANTES DE PUBLICAR (procure por "TROCAR" no arquivo):
-  1. WHATSAPP_NUMBER  -> número oficial de pedidos (hoje está o telefone público do Google Maps)
-  2. IFOOD_URL        -> link da loja no iFood
-  3. SITE_URL         -> domínio final (canonical, og:url, JSON-LD)
-  4. Fotos            -> salve em /img/ com os nomes usados em data-photo (hero.jpg, gelato.jpg etc.)
-                         Use fotos próprias ou autorizadas pela Belari (as do Google/Instagram têm direitos autorais)
-  5. Preços/horários  -> confirme com a loja (os preços vieram de fotos do cardápio no Google Maps)
+  A BELARI SÓ VENDE PELO IFOOD: este site é vitrine. Todos os botões de pedido levam ao iFood.
+ 
+  CHECKLIST (procure por "TROCAR"):
+  1. SITE_URL / canonical / og:url  -> domínio final
+  2. Fotos -> pasta /img/ com os nomes usados no cardápio (waffle.jpg, fondue.jpg ...) e hero-og.jpg.
+     Use fotos próprias ou autorizadas pela Belari (fotos do Instagram/iFood/Google têm direitos autorais).
+  3. SHOW_PRICES = false por padrão: os preços do iFood podem ser diferentes dos do balcão. Confirme antes de ligar.
+  4. Horários e endereços das lojas vieram dos Stories "Unidades" do Instagram: confirme com a Belari.
+ 
+  No final do arquivo há modelos de robots.txt e sitemap.xml.
 -->
 <html lang="pt-BR">
 
@@ -18,18 +21,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Belari Gelato Artesanal Osasco | Gelato, Sobremesas e Fondue no Km 18</title>
     <meta name="description"
-        content="Gelato artesanal em Osasco: copinhos, cascão com borda recheada, waffle, fondue e sobremesas. Av. Sport Club Corinthians Paulista, 366 – Km 18. Peça pelo WhatsApp ou iFood.">
+        content="Gelato artesanal em Osasco (Km 18): copinhos, cascão com borda recheada, waffle, fondue e sobremesas. Rede Belari com 14 lojas em SP, MG e RJ. Peça pelo iFood.">
     <meta name="keywords"
-        content="gelato artesanal Osasco, sorveteria Osasco, gelateria Osasco, Belari Osasco, sobremesas Osasco, fondue Osasco, waffle Osasco, gelato Km 18, sorvete sem lactose Osasco, sorveteria pet friendly Osasco">
+        content="gelato artesanal Osasco, sorveteria Osasco, gelateria Osasco, Belari Osasco, Belari Gelato Artesanal, sobremesas Osasco, fondue Osasco, waffle Osasco, sorveteria Km 18, sorvete sem lactose Osasco, sorveteria pet friendly Osasco, sorveteria Bussocaba, sorveteria Barueri, gelato delivery Osasco">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#f7f1e8">
     <link rel="canonical" href="https://www.SEU-DOMINIO.com.br/"><!-- TROCAR -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="Belari Gelato Artesanal Osasco">
-    <meta property="og:description" content="Gelatos artesanais e sobremesas cheias de amor no Km 18, em Osasco.">
+    <meta property="og:description" content="Gelatos artesanais e sobremesas cheias de amor. Rede com 14 lojas.">
     <meta property="og:url" content="https://www.SEU-DOMINIO.com.br/"><!-- TROCAR -->
-    <meta property="og:image" content="https://www.SEU-DOMINIO.com.br/img/og.jpg"><!-- TROCAR -->
+    <meta property="og:image" content="https://www.SEU-DOMINIO.com.br/img/hero-og.jpg"><!-- TROCAR -->
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +46,6 @@
   "@type": "IceCreamShop",
   "name": "Belari Gelato Artesanal - Osasco",
   "url": "https://www.SEU-DOMINIO.com.br/",
-  "telephone": "+55-11-98473-9509",
   "servesCuisine": ["Gelato", "Sobremesas"],
   "priceRange": "R$$",
   "address": {
@@ -60,6 +62,7 @@
     "opens": "13:00",
     "closes": "23:00"
   }],
+  "acceptsReservations": false,
   "sameAs": ["https://www.instagram.com/belarigelato/"]
 }
 </script>
@@ -67,17 +70,15 @@
     <style>
         :root {
             --cream: #f7f1e8;
-            --cream-2: #efe5d6;
             --ink: #2a2320;
             --muted: #7a6d64;
             --teal: #6bbfb8;
             --teal-d: #3f948d;
             --pink: #e0457b;
             --pink-d: #c42f65;
-            --glass: rgba(255, 255, 255, .55);
             --line: rgba(42, 35, 32, .1);
             --radius: 26px;
-            --shadow: 0 20px 50px -20px rgba(42, 35, 32, .35);
+            --shadow: 0 20px 50px -22px rgba(42, 35, 32, .4);
         }
 
         * {
@@ -124,7 +125,7 @@
         }
 
         section {
-            padding: clamp(70px, 10vw, 130px) 0;
+            padding: clamp(70px, 10vw, 120px) 0;
             position: relative
         }
 
@@ -144,11 +145,78 @@
 
         .lead {
             color: var(--muted);
-            max-width: 56ch;
+            max-width: 58ch;
             font-size: 1.05rem
         }
 
-        /* Botões */
+        /* ===== VIDRO ===== */
+        .glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .28));
+            border: 1px solid rgba(255, 255, 255, .75);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            backdrop-filter: blur(18px) saturate(170%);
+            box-shadow: 0 18px 40px -22px rgba(42, 35, 32, .45), inset 0 1px 0 rgba(255, 255, 255, .9)
+        }
+
+        .glass-dark {
+            background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05));
+            border: 1px solid rgba(255, 255, 255, .2);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            backdrop-filter: blur(20px) saturate(160%);
+            box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .25)
+        }
+
+        /* fundo ambiente colorido (para o vidro aparecer em todo lugar) */
+        .ambient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .5;
+            animation: drift 22s ease-in-out infinite alternate
+        }
+
+        .b1 {
+            width: 520px;
+            height: 520px;
+            background: #8fd6cf;
+            top: -120px;
+            right: -100px
+        }
+
+        .b2 {
+            width: 460px;
+            height: 460px;
+            background: #f6a9c4;
+            bottom: -140px;
+            left: -120px;
+            animation-delay: -6s
+        }
+
+        .b3 {
+            width: 360px;
+            height: 360px;
+            background: #f7d9a0;
+            top: 45%;
+            left: 40%;
+            animation-delay: -12s;
+            opacity: .38
+        }
+
+        @keyframes drift {
+            to {
+                transform: translate(60px, -50px) scale(1.15)
+            }
+        }
+
+        /* ===== BOTÕES ===== */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -160,7 +228,8 @@
             border: 0;
             cursor: pointer;
             transition: transform .25s, box-shadow .25s, background .25s;
-            font-family: inherit
+            font-family: inherit;
+            color: inherit
         }
 
         .btn:hover {
@@ -177,12 +246,6 @@
             background: var(--pink-d)
         }
 
-        .btn-wa {
-            background: #1fa855;
-            color: #fff;
-            box-shadow: 0 14px 30px -12px #1fa855
-        }
-
         .btn-ifood {
             background: #ea1d2c;
             color: #fff;
@@ -190,34 +253,35 @@
         }
 
         .btn-ghost {
-            background: var(--glass);
-            border: 1px solid var(--line);
-            backdrop-filter: blur(10px)
+            background: rgba(255, 255, 255, .5);
+            border: 1px solid rgba(255, 255, 255, .8);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px)
         }
 
-        /* Menu vidro estilo Apple */
+        /* ===== MENU DE VIDRO ===== */
         .nav {
             position: fixed;
             top: 14px;
             left: 50%;
             transform: translateX(-50%);
-            width: min(1100px, 94%);
+            width: min(1120px, 94%);
             z-index: 50;
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 10px 14px 10px 22px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, .45);
-            border: 1px solid rgba(255, 255, 255, .7);
-            -webkit-backdrop-filter: saturate(180%) blur(22px);
-            backdrop-filter: saturate(180%) blur(22px);
-            box-shadow: 0 10px 40px -18px rgba(42, 35, 32, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+            background: rgba(255, 255, 255, .42);
+            border: 1px solid rgba(255, 255, 255, .75);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            backdrop-filter: saturate(180%) blur(24px);
+            box-shadow: 0 10px 40px -18px rgba(42, 35, 32, .4), inset 0 1px 0 rgba(255, 255, 255, .85);
             transition: background .3s
         }
 
         .nav.scrolled {
-            background: rgba(255, 255, 255, .7)
+            background: rgba(255, 255, 255, .68)
         }
 
         .logo {
@@ -225,28 +289,29 @@
             font-style: italic;
             font-size: 1.7rem;
             font-weight: 700;
-            color: var(--pink)
+            color: var(--pink);
+            line-height: 1
         }
 
         .logo small {
             font-family: Inter;
             font-style: normal;
-            font-size: .6rem;
+            font-size: .58rem;
             letter-spacing: .2em;
             color: var(--muted);
             display: block;
-            margin-top: -4px;
+            margin-top: 2px;
             text-transform: uppercase
         }
 
         .links {
             display: flex;
-            gap: 6px;
+            gap: 4px;
             align-items: center
         }
 
         .links a {
-            padding: 9px 16px;
+            padding: 9px 15px;
             border-radius: 999px;
             font-size: .9rem;
             font-weight: 500;
@@ -273,20 +338,20 @@
             font-size: 1.2rem
         }
 
-        /* Hero */
+        /* ===== HERO ===== */
         .hero {
             min-height: 100svh;
             display: flex;
             align-items: center;
-            padding-top: 130px;
-            overflow: hidden;
-            background: radial-gradient(60% 55% at 78% 40%, rgba(107, 191, 184, .35), transparent 70%), radial-gradient(40% 40% at 10% 90%, rgba(224, 69, 123, .14), transparent 70%)
+            padding-top: 120px;
+            padding-bottom: 60px;
+            overflow: hidden
         }
 
         .hero .wrap {
             display: grid;
             grid-template-columns: 1.05fr .95fr;
-            gap: 40px;
+            gap: 30px;
             align-items: center
         }
 
@@ -300,7 +365,7 @@
             font-style: italic
         }
 
-        .hero .cta {
+        .cta {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
@@ -311,139 +376,130 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 34px
+            margin-top: 32px
         }
 
         .badge {
-            padding: 8px 14px;
+            padding: 9px 16px;
             border-radius: 999px;
-            background: var(--glass);
-            border: 1px solid var(--line);
-            font-size: .82rem;
-            backdrop-filter: blur(8px)
+            font-size: .84rem;
+            font-weight: 500
         }
 
-        /* Gelato 3D */
+        /* ===== GELATO 3D (fatias empilhadas: gira de verdade) ===== */
         .stage {
-            perspective: 1000px;
-            display: grid;
-            place-items: center;
-            min-height: 460px
+            perspective: 1500px;
+            position: relative;
+            height: 620px;
+            width: 100%
+        }
+
+        .stage.small {
+            height: 540px
         }
 
         .gelato {
-            position: relative;
-            width: 240px;
-            height: 420px;
+            position: absolute;
+            left: 50%;
+            top: 380px;
+            width: 0;
+            height: 0;
             transform-style: preserve-3d;
-            transition: transform .15s ease-out
+            transform: rotateX(-15deg) scale(var(--s, 1))
         }
 
-        .gelato .floor {
-            position: absolute;
-            bottom: -26px;
-            left: 50%;
-            width: 200px;
-            height: 34px;
-            transform: translateX(-50%) translateZ(-40px);
-            background: radial-gradient(ellipse, rgba(42, 35, 32, .28), transparent 70%);
-            filter: blur(6px)
+        .stage.small .gelato {
+            top: 350px;
+            --s: .92
         }
 
-        .cone {
+        .spinner {
             position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 150px;
-            height: 210px;
-            transform: translateX(-50%) translateZ(0);
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            background:
-                repeating-linear-gradient(45deg, transparent 0 12px, rgba(120, 70, 20, .28) 12px 14px),
-                repeating-linear-gradient(-45deg, transparent 0 12px, rgba(120, 70, 20, .28) 12px 14px),
-                linear-gradient(90deg, #c98a45, #efc17d 45%, #c98a45);
-            animation: coneIn .9s cubic-bezier(.2, 1.2, .3, 1) both
+            left: 0;
+            top: 0;
+            transform-style: preserve-3d;
+            animation: spin 11s linear infinite
         }
 
-        .scoop {
+        .spinner.paused {
+            animation-play-state: paused
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotateY(360deg)
+            }
+        }
+
+        .cg,
+        .sg {
             position: absolute;
-            left: 50%;
-            width: 158px;
-            height: 158px;
+            left: 0;
+            top: 0;
+            transform-style: preserve-3d
+        }
+
+        .cn,
+        .sl {
+            position: absolute;
+            border-radius: 50%
+        }
+
+        .cn {
+            background: repeating-conic-gradient(from 0deg, #e6b878 0 9deg, #bd803d 9deg 18deg)
+        }
+
+        .sl {
+            background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--c) 55%, #fff) 0, var(--c) 42%, color-mix(in srgb, var(--c) 68%, #000) 100%)
+        }
+
+        .sp {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 11px;
+            height: 4px;
+            margin: -2px 0 0 -5px;
+            border-radius: 2px;
+            animation: fadeIn .4s both
+        }
+
+        .shadow {
+            position: absolute;
+            left: 0;
+            top: 232px;
+            width: 260px;
+            height: 260px;
+            margin: -130px 0 0 -130px;
             border-radius: 50%;
-            background:
-                radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .75) 0 7%, transparent 18%),
-                radial-gradient(circle at 70% 78%, rgba(0, 0, 0, .18), transparent 55%),
-                var(--c, #f4a6c0);
-            box-shadow: inset -10px -14px 26px rgba(0, 0, 0, .16), 0 14px 22px -10px rgba(0, 0, 0, .35);
-            transform: translateX(-50%);
-            animation: drop .9s cubic-bezier(.3, 1.5, .4, 1) both;
-            transition: background .4s
+            background: radial-gradient(rgba(42, 35, 32, .32), transparent 68%);
+            transform: rotateX(90deg);
+            filter: blur(4px)
         }
 
-        .scoop::after {
-            content: "";
-            position: absolute;
-            left: -4px;
-            right: -4px;
-            bottom: -10px;
-            height: 34px;
-            border-radius: 0 0 60% 60%/0 0 100% 100%;
-            background: var(--c, #f4a6c0);
-            filter: brightness(.97);
-            clip-path: polygon(0 0, 100% 0, 96% 70%, 86% 40%, 76% 100%, 62% 45%, 48% 85%, 34% 40%, 22% 90%, 10% 45%, 4% 70%)
-        }
-
-        @keyframes drop {
-            0% {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-420px) scale(.8)
+        @keyframes dropIn {
+            from {
+                transform: translateY(-520px) scale(.7)
             }
 
-            60% {
-                opacity: 1
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0) scale(1)
+            to {
+                transform: none
             }
         }
 
         @keyframes coneIn {
-            0% {
-                opacity: 0;
-                transform: translateX(-50%) translateY(120px) rotateX(40deg)
-            }
-
-            100% {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0)
-            }
-        }
-
-        .float {
-            animation: float 5s ease-in-out infinite
-        }
-
-        @keyframes float {
-            50% {
-                transform: translateY(-12px)
-            }
-        }
-
-        .sprinkle {
-            position: absolute;
-            width: 8px;
-            height: 3px;
-            border-radius: 2px;
-            animation: pop 1.2s both
-        }
-
-        @keyframes pop {
             from {
-                opacity: 0;
-                transform: scale(0) translateY(30px)
+                transform: translateY(300px) scale(.3)
+            }
+
+            to {
+                transform: none
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
             }
 
             to {
@@ -451,16 +507,57 @@
             }
         }
 
+        .chip3d {
+            position: absolute;
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: .84rem;
+            font-weight: 600;
+            animation: bob 6s ease-in-out infinite;
+            z-index: 3
+        }
+
+        .chip3d small {
+            display: block;
+            font-weight: 500;
+            color: var(--muted);
+            font-size: .72rem
+        }
+
+        .c1 {
+            top: 14%;
+            left: 2%
+        }
+
+        .c2 {
+            top: 46%;
+            right: 0;
+            animation-delay: -2s
+        }
+
+        .c3 {
+            bottom: 12%;
+            left: 6%;
+            animation-delay: -4s
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-12px)
+            }
+        }
+
         .flavor-dots {
             display: flex;
             gap: 10px;
             justify-content: center;
-            margin-top: 46px
+            margin-top: 6px;
+            flex-wrap: wrap
         }
 
         .dot {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             border: 3px solid #fff;
             box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
@@ -473,171 +570,76 @@
             transform: scale(1.25)
         }
 
-        /* Cards 3D */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-            gap: 22px;
-            margin-top: 40px
-        }
-
-        .card {
-            background: #fff;
-            border-radius: var(--radius);
+        /* ===== FAIXA DE LOJAS ===== */
+        .marquee {
             overflow: hidden;
-            box-shadow: var(--shadow);
-            transform-style: preserve-3d;
-            transition: transform .2s ease-out, box-shadow .3s;
+            padding: 18px 0;
+            border-block: 1px solid rgba(255, 255, 255, .7);
+            background: rgba(255, 255, 255, .35);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px)
+        }
+
+        .marquee .track {
             display: flex;
-            flex-direction: column
+            gap: 38px;
+            width: max-content;
+            animation: slide 40s linear infinite;
+            font-family: Fraunces, serif;
+            font-size: 1.35rem;
+            color: var(--ink)
         }
 
-        .card .ph {
-            height: 190px;
-            position: relative;
-            display: grid;
-            place-items: center;
-            font-size: 4rem;
-            background: linear-gradient(135deg, var(--teal), #a9dcd7)
+        .marquee span::after {
+            content: "✦";
+            margin-left: 38px;
+            color: var(--pink)
         }
 
-        .card:nth-child(3n+2) .ph {
-            background: linear-gradient(135deg, #f4a6c0, var(--pink))
+        @keyframes slide {
+            to {
+                transform: translateX(-50%)
+            }
         }
 
-        .card:nth-child(3n) .ph {
-            background: linear-gradient(135deg, #f3d6a4, #d9a05b)
-        }
-
-        .card .ph img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover
-        }
-
-        .card .body {
-            padding: 20px 22px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-            transform: translateZ(30px)
-        }
-
-        .card h3 {
-            font-size: 1.35rem
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: .92rem;
-            flex: 1
-        }
-
-        .card .row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px
-        }
-
-        .price {
-            font-weight: 700;
-            font-size: 1.15rem;
-            color: var(--pink-d)
-        }
-
-        .mini {
-            padding: 9px 16px;
-            border-radius: 999px;
-            border: 0;
-            background: var(--ink);
-            color: #fff;
-            font-weight: 600;
-            font-size: .82rem;
-            cursor: pointer;
-            transition: background .2s
-        }
-
-        .mini:hover {
-            background: var(--pink)
-        }
-
-        /* Abas */
-        .tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 30px
-        }
-
-        .tab {
-            padding: 11px 20px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: var(--glass);
-            backdrop-filter: blur(8px);
-            cursor: pointer;
-            font-weight: 600;
-            font-family: inherit;
-            font-size: .9rem;
-            transition: .2s
-        }
-
-        .tab.on {
-            background: var(--ink);
-            color: #fff;
-            border-color: var(--ink)
-        }
-
-        /* Montador */
+        /* ===== MONTADOR (somente visual) ===== */
         .builder {
-            background: var(--ink);
-            color: #fff;
+            position: relative;
             border-radius: 40px;
-            padding: clamp(24px, 5vw, 60px);
+            padding: clamp(22px, 4vw, 54px);
+            overflow: hidden;
+            color: #fff;
+            background: radial-gradient(60% 70% at 85% 10%, rgba(107, 191, 184, .55), transparent 70%), radial-gradient(55% 60% at 5% 100%, rgba(224, 69, 123, .5), transparent 70%), #2a2320
+        }
+
+        .builder .inner {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            overflow: hidden;
-            position: relative
+            gap: 30px;
+            align-items: center
         }
 
-        .builder::before {
-            content: "";
-            position: absolute;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            background: radial-gradient(var(--teal), transparent 70%);
-            opacity: .25;
-            right: -100px;
-            top: -120px
-        }
-
-        .builder h2 {
-            color: #fff
+        .builder .panel {
+            border-radius: 30px;
+            padding: clamp(20px, 3vw, 34px)
         }
 
         .builder .lead {
-            color: #cfc4ba
+            color: #d8cdc3
         }
 
         .opts {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
-            margin: 18px 0
+            margin: 16px 0
         }
 
         .chip {
             padding: 9px 16px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, .25);
-            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .28);
+            background: rgba(255, 255, 255, .1);
             color: #fff;
             cursor: pointer;
             font-family: inherit;
@@ -667,26 +669,170 @@
             cursor: not-allowed
         }
 
-        .total {
-            font-family: Fraunces, serif;
-            font-size: 2.2rem;
-            margin: 10px 0 18px
-        }
-
-        .stage.small {
-            min-height: 380px;
-            transform: scale(.9)
-        }
-
         .label {
             font-size: .78rem;
             letter-spacing: .15em;
             text-transform: uppercase;
-            color: #cfc4ba;
-            margin-top: 14px
+            color: #d8cdc3;
+            margin-top: 8px
         }
 
-        /* Sabores do dia */
+        .sel {
+            font-family: Fraunces, serif;
+            font-size: 1.4rem;
+            margin: 8px 0 18px;
+            min-height: 2.2em
+        }
+
+        .tools {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .tool {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: .85rem;
+            cursor: pointer
+        }
+
+        /* ===== CARDÁPIO ===== */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 30px
+        }
+
+        .tab {
+            padding: 11px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            background: rgba(255, 255, 255, .45);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            font-size: .9rem;
+            transition: .2s;
+            color: var(--ink)
+        }
+
+        .tab.on {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 22px;
+            margin-top: 36px
+        }
+
+        .card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform .2s ease-out;
+            display: flex;
+            flex-direction: column
+        }
+
+        .card .ph {
+            height: 200px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--teal), #a9dcd7)
+        }
+
+        .card:nth-child(3n+2) .ph {
+            background: linear-gradient(135deg, #f4a6c0, var(--pink))
+        }
+
+        .card:nth-child(3n) .ph {
+            background: linear-gradient(135deg, #f3d6a4, #d9a05b)
+        }
+
+        .card .ph img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .card .tag {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--ink)
+        }
+
+        .card .body {
+            padding: 20px 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            transform: translateZ(30px)
+        }
+
+        .card h3 {
+            font-size: 1.35rem
+        }
+
+        .card p {
+            color: #5f544d;
+            font-size: .92rem;
+            flex: 1
+        }
+
+        .card .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            gap: 10px
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--pink-d)
+        }
+
+        .mini {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 0;
+            background: #ea1d2c;
+            color: #fff;
+            font-weight: 600;
+            font-size: .82rem;
+            cursor: pointer;
+            transition: transform .2s
+        }
+
+        .mini:hover {
+            transform: scale(1.06)
+        }
+
+        /* ===== SABORES ===== */
         .flavors {
             display: flex;
             flex-wrap: wrap;
@@ -697,8 +843,6 @@
         .fl {
             padding: 10px 18px;
             border-radius: 999px;
-            background: #fff;
-            box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .4);
             font-size: .92rem;
             display: flex;
             align-items: center;
@@ -712,7 +856,158 @@
             background: var(--c)
         }
 
-        /* Info */
+        /* ===== REDE DE LOJAS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 36px 0 10px
+        }
+
+        .stat {
+            border-radius: var(--radius);
+            padding: 24px 18px;
+            text-align: center
+        }
+
+        .stat b {
+            display: block;
+            font-family: Fraunces, serif;
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            color: var(--pink);
+            line-height: 1
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 26px 0;
+            align-items: center
+        }
+
+        .search {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: .92rem;
+            color: var(--ink);
+            outline: none
+        }
+
+        .units {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px
+        }
+
+        .unit {
+            border-radius: 24px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform .25s
+        }
+
+        .unit:hover {
+            transform: translateY(-6px)
+        }
+
+        .unit.here {
+            outline: 2px solid var(--pink);
+            outline-offset: -2px
+        }
+
+        .unit h3 {
+            font-size: 1.35rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: flex-start
+        }
+
+        .unit .sub {
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal-d);
+            font-weight: 700
+        }
+
+        .unit p {
+            font-size: .9rem;
+            color: #5f544d
+        }
+
+        .state {
+            font-size: .72rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(42, 35, 32, .08);
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .open {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .78rem;
+            font-weight: 700;
+            margin-top: 6px
+        }
+
+        .open::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--c, #999)
+        }
+
+        .open.yes {
+            --c: #1fa855;
+            color: #177a40
+        }
+
+        .open.no {
+            --c: #c0392b;
+            color: #a0301f
+        }
+
+        .unit .go {
+            margin-top: auto;
+            padding-top: 12px;
+            font-weight: 600;
+            font-size: .88rem;
+            color: var(--pink-d)
+        }
+
+        .franq {
+            margin-top: 34px;
+            border-radius: 30px;
+            padding: clamp(22px, 4vw, 38px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .franq h3 {
+            font-size: 1.6rem;
+            margin-bottom: 6px
+        }
+
+        /* ===== DIFERENCIAIS / FAQ / ONDE ===== */
         .info {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -721,11 +1016,8 @@
         }
 
         .tile {
-            background: var(--glass);
-            border: 1px solid var(--line);
             border-radius: var(--radius);
-            padding: 26px;
-            backdrop-filter: blur(10px)
+            padding: 26px
         }
 
         .tile .ic {
@@ -739,23 +1031,55 @@
         }
 
         .tile p {
-            color: var(--muted);
+            color: #5f544d;
             font-size: .92rem
         }
 
-        /* Local */
+        .faq {
+            margin-top: 30px;
+            display: grid;
+            gap: 12px;
+            max-width: 820px
+        }
+
+        .faq details {
+            border-radius: 20px;
+            padding: 18px 22px
+        }
+
+        .faq summary {
+            cursor: pointer;
+            font-weight: 600;
+            list-style: none
+        }
+
+        .faq summary::after {
+            content: "+";
+            float: right;
+            font-size: 1.3rem;
+            line-height: 1
+        }
+
+        .faq details[open] summary::after {
+            content: "–"
+        }
+
+        .faq p {
+            margin-top: 10px;
+            color: #5f544d;
+            font-size: .95rem
+        }
+
         .where {
             display: grid;
             grid-template-columns: .9fr 1.1fr;
-            gap: 30px;
-            margin-top: 40px
+            gap: 26px;
+            margin-top: 36px
         }
 
         .where .box {
-            background: #fff;
             border-radius: var(--radius);
-            padding: 30px;
-            box-shadow: var(--shadow)
+            padding: 30px
         }
 
         .where li {
@@ -775,40 +1099,40 @@
         }
 
         footer {
-            padding: 40px 0 100px;
+            padding: 50px 0 110px;
             text-align: center;
             color: var(--muted);
             font-size: .85rem
         }
 
-        .wa-float {
+        .ifood-float {
             position: fixed;
-            right: 18px;
-            bottom: 18px;
+            right: 16px;
+            bottom: 16px;
             z-index: 60;
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: #1fa855;
+            padding: 15px 24px;
+            border-radius: 999px;
+            font-weight: 700;
             color: #fff;
-            display: grid;
-            place-items: center;
-            font-size: 1.7rem;
-            box-shadow: 0 14px 30px -8px #1fa855;
-            animation: pulse 2.5s infinite
+            background: rgba(234, 29, 44, .88);
+            border: 1px solid rgba(255, 255, 255, .4);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 16px 34px -10px rgba(234, 29, 44, .7);
+            animation: pulse 2.6s infinite
         }
 
         @keyframes pulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(31, 168, 85, .5)
+                box-shadow: 0 0 0 0 rgba(234, 29, 44, .45)
             }
 
             70% {
-                box-shadow: 0 0 0 18px rgba(31, 168, 85, 0)
+                box-shadow: 0 0 0 18px rgba(234, 29, 44, 0)
             }
 
             100% {
-                box-shadow: 0 0 0 0 rgba(31, 168, 85, 0)
+                box-shadow: 0 0 0 0 rgba(234, 29, 44, 0)
             }
         }
 
@@ -826,13 +1150,31 @@
         @media(max-width:860px) {
 
             .hero .wrap,
-            .builder,
+            .builder .inner,
             .where {
                 grid-template-columns: 1fr
             }
 
             .stage {
-                min-height: 400px
+                height: 470px
+            }
+
+            .stage .gelato {
+                top: 290px;
+                --s: .72
+            }
+
+            .stage.small {
+                height: 440px
+            }
+
+            .stage.small .gelato {
+                top: 270px;
+                --s: .68
+            }
+
+            .chip3d {
+                display: none
             }
 
             .burger {
@@ -847,7 +1189,7 @@
                 flex-direction: column;
                 padding: 16px;
                 border-radius: 28px;
-                background: rgba(255, 255, 255, .8);
+                background: rgba(255, 255, 255, .82);
                 -webkit-backdrop-filter: blur(24px);
                 backdrop-filter: blur(24px);
                 display: none;
@@ -861,6 +1203,10 @@
             .links a {
                 width: 100%;
                 text-align: center
+            }
+
+            .stats {
+                grid-template-columns: 1fr
             }
         }
 
@@ -879,16 +1225,21 @@
 </head>
 
 <body>
+    <div class="ambient" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+    </div>
 
     <header class="nav" id="nav">
         <a href="#topo" class="logo" aria-label="Belari Gelato Artesanal">Belari<small>Gelato Artesanal</small></a>
         <nav class="links" id="links" aria-label="Menu principal">
-            <a href="#monte">Monte o seu</a>
+            <a href="#gelato">Veja o gelato</a>
             <a href="#cardapio">Cardápio</a>
             <a href="#sabores">Sabores</a>
-            <a href="#diferenciais">Diferenciais</a>
-            <a href="#onde">Onde estamos</a>
-            <a href="#" class="btn btn-ifood" data-ifood>iFood</a>
+            <a href="#rede">Nossas lojas</a>
+            <a href="#onde">Osasco</a>
+            <a href="#" class="btn btn-ifood" data-ifood>Pedir no iFood</a>
         </nav>
         <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
     </header>
@@ -898,51 +1249,61 @@
         <section class="hero">
             <div class="wrap">
                 <div>
-                    <p class="eyebrow">Gelateria artesanal · Osasco · Km 18</p>
+                    <p class="eyebrow">Gelateria artesanal · Osasco, Km 18 · 14 lojas</p>
                     <h1>Gelatos que <em>viram momentos</em> para guardar.</h1>
-                    <p class="lead">Sabores artesanais, sobremesas quentinhas e fondue para dividir. Escolha pelo
-                        cardápio, monte o seu gelato e peça em segundos.</p>
+                    <p class="lead">Sabores artesanais, sobremesas quentinhas e fondue para dividir. Na unidade de
+                        Osasco ou no conforto de casa, pelo iFood.</p>
                     <div class="cta">
-                        <a href="#monte" class="btn btn-pink">Montar meu gelato</a>
-                        <a href="#" class="btn btn-wa"
-                            data-wa="Olá! Vim pelo site e gostaria de fazer um pedido.">WhatsApp</a>
                         <a href="#" class="btn btn-ifood" data-ifood>Pedir no iFood</a>
+                        <a href="#cardapio" class="btn btn-ghost">Ver cardápio</a>
+                        <a href="#rede" class="btn btn-ghost">Achar uma loja</a>
                     </div>
                     <div class="badges">
-                        <span class="badge">🐾 Pet friendly</span>
-                        <span class="badge">🥛 Opções sem lactose</span>
-                        <span class="badge">🎉 Eventos até 150 convidados</span>
+                        <span class="badge glass">🐾 Pet friendly</span>
+                        <span class="badge glass">🥛 Opções sem lactose</span>
+                        <span class="badge glass">🎉 Eventos até 150 convidados</span>
                     </div>
                 </div>
                 <div>
                     <div class="stage" id="heroStage">
-                        <div class="gelato float" id="heroGelato"></div>
+                        <div class="chip3d glass c1">⭐ 4,9<small>nota no Google (6 mil+ avaliações)</small></div>
+                        <div class="chip3d glass c2">🍨 24 sabores<small>com opções sem açúcar e sem lactose</small>
+                        </div>
+                        <div class="chip3d glass c3">📍 14 lojas<small>SP · MG · RJ</small></div>
+                        <div class="gelato" id="heroGelato"></div>
                     </div>
                     <div class="flavor-dots" id="heroDots" aria-label="Trocar sabores do gelato"></div>
                 </div>
             </div>
         </section>
 
-        <!-- MONTADOR -->
-        <section id="monte">
+        <div class="marquee" aria-hidden="true">
+            <div class="track" id="track"></div>
+        </div>
+
+        <!-- VEJA O GELATO (apenas visual) -->
+        <section id="gelato">
             <div class="wrap">
                 <div class="builder reveal">
-                    <div>
-                        <p class="eyebrow" style="color:var(--teal)">Monte o seu</p>
-                        <h2 class="title">Escolha, veja crescer e peça.</h2>
-                        <p class="lead">Selecione o tamanho e os sabores. O gelato se monta ao vivo e o pedido vai
-                            pronto para o nosso WhatsApp.</p>
-                        <p class="label">1. Tamanho</p>
-                        <div class="opts" id="sizes"></div>
-                        <p class="label">2. Sabores <span id="limitTxt"></span></p>
-                        <div class="opts" id="flavorOpts"></div>
-                        <div class="total" id="total">R$ 0,00</div>
-                        <button class="btn btn-wa" id="sendBuilder">Enviar pedido no WhatsApp</button>
-                        <p style="font-size:.78rem;color:#b8ada3;margin-top:12px">Sabores sujeitos à disponibilidade do
-                            dia.</p>
-                    </div>
-                    <div class="stage small">
-                        <div class="gelato" id="buildGelato"></div>
+                    <div class="inner">
+                        <div class="panel glass-dark">
+                            <p class="eyebrow" style="color:var(--teal)">Veja o gelato</p>
+                            <h2 class="title">Escolha os sabores e veja ele se montar.</h2>
+                            <p class="lead">Misture até 3 sabores e gire o gelato. Gostou da combinação? É só escolher
+                                no iFood.</p>
+                            <p class="label">Sabores (até 3)</p>
+                            <div class="opts" id="flavorOpts"></div>
+                            <p class="label">Seu gelato</p>
+                            <div class="sel" id="sel"></div>
+                            <div class="tools">
+                                <button class="tool" id="spinBtn">⏸ Pausar giro</button>
+                                <button class="tool" id="randBtn">🎲 Surpreenda-me</button>
+                                <a href="#" class="btn btn-ifood" data-ifood>Pedir no iFood</a>
+                            </div>
+                        </div>
+                        <div class="stage small">
+                            <div class="gelato" id="buildGelato"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -953,91 +1314,134 @@
             <div class="wrap">
                 <p class="eyebrow reveal">Cardápio</p>
                 <h2 class="title reveal">Do copinho ao fondue.</h2>
-                <p class="lead reveal">Valores de referência. Confirme disponibilidade no pedido.</p>
+                <p class="lead reveal">Conheça o que a gente serve. Os pedidos e os preços atualizados ficam no iFood.
+                </p>
                 <div class="tabs reveal" id="tabs" role="tablist"></div>
                 <div class="grid" id="menuGrid"></div>
             </div>
         </section>
 
         <!-- SABORES -->
-        <section id="sabores" style="background:var(--cream-2)">
+        <section id="sabores">
             <div class="wrap">
                 <p class="eyebrow reveal">Gelatos do dia</p>
                 <h2 class="title reveal">Sabores que giram na vitrine.</h2>
-                <p class="lead reveal">A seleção muda ao longo do dia. Veja alguns dos sabores que costumam estar por
-                    aqui.</p>
+                <p class="lead reveal">A seleção muda ao longo do dia. Estes são alguns dos sabores que costumam estar
+                    por aqui.</p>
                 <div class="flavors reveal" id="flavorList"></div>
-            </div>
-        </section>
-
-        <!-- DIFERENCIAIS -->
-        <section id="diferenciais">
-            <div class="wrap">
-                <p class="eyebrow reveal">Para todo mundo</p>
-                <h2 class="title reveal">Um lugar para cada momento.</h2>
                 <div class="info">
-                    <div class="tile reveal">
+                    <div class="tile glass reveal">
                         <div class="ic">🥛</div>
                         <h3>Sem lactose</h3>
-                        <p>Opções à base de água, como manga, morango e maracujá. Pode haver contaminação cruzada;
-                            consulte a disponibilidade.</p>
+                        <p>Opções à base de água: manga, morango e maracujá. Pode haver contaminação cruzada; consulte a
+                            disponibilidade.</p>
                     </div>
-                    <div class="tile reveal">
+                    <div class="tile glass reveal">
                         <div class="ic">🍓</div>
                         <h3>Sem açúcar</h3>
-                        <p>Opções 0% açúcar, como chocolate belga, morango, maracujá e coco. Consulte a disponibilidade.
-                        </p>
+                        <p>Quatro opções 0% açúcar: chocolate belga, morango, maracujá e coco. Consulte a
+                            disponibilidade.</p>
                     </div>
-                    <div class="tile reveal">
+                    <div class="tile glass reveal">
                         <div class="ic">🌾</div>
                         <h3>Glúten</h3>
-                        <p>A maioria dos gelatos não contém glúten, exceto sabores como Oreo, Ovomaltine, Camafeu e Red
-                            Velvet.</p>
+                        <p>A maioria dos gelatos não contém glúten, exceto Oreo, Ovomaltine, Camafeu e Red Velvet.</p>
                     </div>
-                    <div class="tile reveal">
+                    <div class="tile glass reveal">
                         <div class="ic">🐾</div>
                         <h3>Pet friendly</h3>
-                        <p>Seu amigo também merece se refrescar: temos picolé de manga para ele.</p>
+                        <p>Seu melhor amigo também merece viver essa experiência: temos picolé de manga para ele.</p>
                     </div>
-                    <div class="tile reveal">
-                        <div class="ic">🎉</div>
-                        <h3>Eventos</h3>
-                        <p>Corporativos, privados, casamentos e aniversários, com até 4 sabores e decoração padrão
-                            Belari para até 150 convidados.</p>
-                    </div>
-                    <div class="tile reveal">
-                        <div class="ic">💳</div>
-                        <h3>Benefícios aceitos</h3>
-                        <p>Sodexo, Ticket, Alelo e VR.</p>
-                    </div>
-                </div>
-                <div style="margin-top:34px" class="reveal"><a href="#" class="btn btn-pink"
-                        data-wa="Olá! Gostaria de um orçamento para evento com a Belari.">Pedir orçamento de evento</a>
                 </div>
             </div>
         </section>
 
-        <!-- ONDE -->
-        <section id="onde" style="background:var(--cream-2)">
+        <!-- REDE -->
+        <section id="rede">
             <div class="wrap">
-                <p class="eyebrow reveal">Onde estamos</p>
+                <p class="eyebrow reveal">Uma rede cheia de amor</p>
+                <h2 class="title reveal">Tem Belari perto de você.</h2>
+                <p class="lead reveal">Osasco é uma das nossas casas. A Belari tem lojas em São Paulo, Grande SP,
+                    Campinas, Minas Gerais e Rio de Janeiro. Encontre a mais próxima e veja se está aberta agora.</p>
+                <div class="stats">
+                    <div class="stat glass reveal"><b class="count" id="cLojas" data-to="14">0</b><span>lojas</span>
+                    </div>
+                    <div class="stat glass reveal"><b class="count" id="cEstados" data-to="3">0</b><span>estados</span>
+                    </div>
+                    <div class="stat glass reveal"><b class="count" id="cAbertas" data-to="0">0</b><span>abertas
+                            agora</span></div>
+                </div>
+                <div class="filters reveal" id="filters">
+                    <input class="search glass" id="search" type="search" placeholder="Buscar bairro ou cidade…"
+                        aria-label="Buscar loja">
+                </div>
+                <div class="units" id="units"></div>
+                <div class="franq glass reveal">
+                    <div>
+                        <h3>Quer uma Belari na sua cidade?</h3>
+                        <p style="color:#5f544d">Conheça a franquia no nosso Instagram.</p>
+                    </div>
+                    <a class="btn btn-pink" href="https://www.instagram.com/belarigelato/" target="_blank"
+                        rel="noopener">Ver franquia</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTOS + FAQ -->
+        <section id="eventos">
+            <div class="wrap">
+                <p class="eyebrow reveal">Eventos</p>
+                <h2 class="title reveal">Seu evento merece.</h2>
+                <p class="lead reveal">Corporativos, privados, casamentos e festas de aniversário, com até 4 sabores,
+                    decoração padrão Belari e capacidade para até 150 convidados.</p>
+                <div class="cta reveal"><a class="btn btn-pink" href="https://wa.me/5511984739509" target="_blank"
+                        rel="noopener">Fazer orçamento</a></div>
+                <div class="faq">
+                    <details class="glass reveal">
+                        <summary>Como faço o pedido?</summary>
+                        <p>Os pedidos são feitos pelo iFood. Toque em “Pedir no iFood” e escolha seus gelatos e
+                            sobremesas.</p>
+                    </details>
+                    <details class="glass reveal">
+                        <summary>Tem gelato sem lactose ou sem açúcar?</summary>
+                        <p>Sim. Há opções à base de água (manga, morango e maracujá) e opções 0% açúcar. Consulte a
+                            disponibilidade do dia.</p>
+                    </details>
+                    <details class="glass reveal">
+                        <summary>Posso levar meu pet?</summary>
+                        <p>Pode. A Belari é pet friendly e tem picolé de manga para o seu amigo.</p>
+                    </details>
+                    <details class="glass reveal">
+                        <summary>Qual o horário da Belari Osasco?</summary>
+                        <p>Todos os dias, das 13h às 23h.</p>
+                    </details>
+                    <details class="glass reveal">
+                        <summary>Onde fica a Belari em Osasco?</summary>
+                        <p>Av. Sport Club Corinthians Paulista, 366, Loja 4, Km 18, Osasco, SP.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- OSASCO -->
+        <section id="onde">
+            <div class="wrap">
+                <p class="eyebrow reveal">Unidade Osasco</p>
                 <h2 class="title reveal">Venha tomar um gelato.</h2>
                 <div class="where">
-                    <div class="box reveal">
+                    <div class="box glass reveal">
                         <ul>
                             <li>📍<span>Av. Sport Club Corinthians Paulista, 366, Loja 4<br>Km 18, Osasco · SP ·
                                     06132-380</span></li>
                             <li>🕐<span>Todos os dias, das 13h às 23h<br><small style="color:var(--muted)">Confirme os
                                         horários com a loja.</small></span></li>
-                            <li>📞<span>(11) 98473-9509</span></li>
                             <li>📸<span><a href="https://www.instagram.com/belarigelato/" target="_blank" rel="noopener"
                                         style="text-decoration:underline">@belarigelato</a></span></li>
                         </ul>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-                            <a href="#" class="btn btn-wa" data-wa="Olá! Vim pelo site e tenho uma dúvida.">WhatsApp</a>
-                            <a href="#" class="btn btn-ifood" data-ifood>iFood</a>
+                            <a href="#" class="btn btn-ifood" data-ifood>Pedir no iFood</a>
                             <a class="btn btn-ghost" target="_blank" rel="noopener"
-                                href="https://www.google.com/maps/search/?api=1&query=Belari+Gelato+Artesanal+Osasco">Rotas</a>
+                                href="https://www.google.com/maps/search/?api=1&query=Belari+Gelato+Artesanal+Osasco+Av.+Sport+Club+Corinthians+Paulista+366">Rotas</a>
                         </div>
                     </div>
                     <iframe class="reveal" title="Mapa da Belari Osasco" loading="lazy"
@@ -1056,16 +1460,15 @@
         </div>
     </footer>
 
-    <a href="#" class="wa-float" data-wa="Olá! Vim pelo site da Belari." aria-label="Chamar no WhatsApp">💬</a>
+    <a href="#" class="ifood-float" data-ifood>🛵 Pedir no iFood</a>
 
     <script>
         /* ===== CONFIG ===== */
-        const WHATSAPP_NUMBER = "5511984739509";               // TROCAR se necessário (DDI+DDD+número)
-        const IFOOD_URL = "https://www.ifood.com.br/";          // TROCAR pelo link da loja no iFood
-        const SITE_URL = location.href;
-
+        const IFOOD_URL = "https://www.ifood.com.br/delivery/osasco-sp/belari-gelato-artesanal-bussocaba/3baa4c8b-79a6-4fde-b1ed-a0554a04e6fb";
+        const SHOW_PRICES = false; // preços do iFood podem diferir do balcão. Só ligue depois de conferir.
         const money = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-        const waLink = t => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
+
+        document.querySelectorAll("[data-ifood]").forEach(a => { a.href = IFOOD_URL; a.target = "_blank"; a.rel = "noopener" });
 
         /* ===== DADOS ===== */
         const FLAVORS = [
@@ -1075,160 +1478,166 @@
             { n: "Doce de leite", c: "#c98a45" }, { n: "Coco caramelizado", c: "#efe3cf" }, { n: "Pistache", c: "#a8c97a" },
             { n: "Chocovo", c: "#8a5a3a" }, { n: "Belari", c: "#f4b6c9" }, { n: "Iogurte c/ Amarena", c: "#e8a1b5" }, { n: "Chocomenta", c: "#8fd0c2" }
         ];
-        const SIZES = [
-            { k: "P", label: "Copinho P", max: 2, price: 18.99 },
-            { k: "M", label: "Copinho M", max: 2, price: 21.99 },
-            { k: "G", label: "Copinho G", max: 3, price: 25.99 }
-        ];
         const MENU = {
             "Gelatos": [
-                { n: "Copinho P", d: "Até 2 sabores à sua escolha.", p: 18.99, e: "🍨", img: "gelato.jpg" },
-                { n: "Copinho M", d: "Até 2 sabores à sua escolha.", p: 21.99, e: "🍨", img: "gelato-m.jpg" },
-                { n: "Copinho G", d: "Até 3 sabores à sua escolha.", p: 25.99, e: "🍧", img: "gelato-g.jpg" },
-                { n: "Para viagem M", d: "Pote para levar, até 3 sabores.", p: 64.99, e: "🥡", img: "viagem.jpg" },
-                { n: "Para viagem G", d: "Pote grande para dividir, até 3 sabores.", p: 109.99, e: "🥡", img: "viagem-g.jpg" }
+                { n: "Copinho P", d: "Gelato artesanal no copinho, com os sabores da vitrine.", p: 18.99, e: "🍨", img: "copinho-p.jpg" },
+                { n: "Copinho M", d: "Mais gelato para misturar sabores.", p: 21.99, e: "🍨", img: "copinho-m.jpg" },
+                { n: "Copinho G", d: "O maior copinho, com até 3 sabores.", p: 25.99, e: "🍧", img: "copinho-g.jpg" },
+                { n: "Para viagem", d: "Pote para levar o gelato para casa, nos tamanhos M e G.", p: 64.99, e: "🥡", img: "viagem.jpg" }
             ],
             "Cascão": [
-                { n: "Cascão 1 sabor", d: "Escolha o cascão tradicional ou de maracujá.", p: 21.99, e: "🍦", img: "cascao.jpg" },
-                { n: "Cascão 2 sabores", d: "Dois sabores no cascão crocante.", p: 27.99, e: "🍦", img: "cascao-2.jpg" },
-                { n: "Borda recheada", d: "Adicional: nutella, doce de leite ou pistache.", p: 7.99, e: "🍫", img: "borda.jpg" }
+                { n: "Cascão tradicional ou maracujá", d: "Cascão crocante com 1 ou 2 sabores de gelato.", p: 21.99, e: "🍦", img: "cascao.jpg" },
+                { n: "Borda recheada", d: "Adicional de nutella, doce de leite ou pistache.", p: 7.99, e: "🍫", img: "borda.jpg" }
             ],
             "Sobremesas": [
                 { n: "Waffle", d: "Massa artesanal, uma bola de gelato, chantilly, morangos e Kit Kat picado.", p: 39.99, e: "🧇", img: "waffle.jpg" },
                 { n: "Bela Vulcão", d: "Bolo caseiro de cenoura com calda cremosa de brigadeiro e granulado belga, com dois sabores de gelato.", p: 34.99, e: "🌋", img: "vulcao.jpg" },
+                { n: "BelaPetit", d: "Bolo de chocolate com recheio cremoso, dois sabores de gelato, morango e calda de brigadeiro Belari.", p: 29.99, e: "🍫", img: "belapetit.jpg" },
+                { n: "Bela Brownie", d: "Brownie com nozes molhadinho, bola de gelato de doce de leite, chantilly e calda de brigadeiro.", p: 29.99, e: "🍫", img: "brownie.jpg" },
+                { n: "Cocada Maçaricada", d: "Cocada cremosa maçaricada na hora, com dois sabores de gelato.", p: 29.99, e: "🥥", img: "cocada.jpg" },
                 { n: "Bela Taça", d: "Taça com brownie, morangos, farofa Belari, dois sabores de gelato e caldas.", p: 44.99, e: "🍨", img: "taca.jpg" },
-                { n: "Banana Split", d: "Banana, gelato, calda de brigadeiro e doce de leite, chantilly e farofa de nozes.", p: 49.99, e: "🍌", img: "banana-split.jpg" },
-                { n: "Taça Ninho", d: "Doce de leite viçosa e ninho, trufa de leite ninho, 2 sabores de gelato e chantilly.", p: 34.99, e: "🥛", img: "taca-ninho.jpg" },
+                { n: "Banana Split", d: "Banana, gelato, calda de brigadeiro e doce de leite, chantilly fresco, farofa de nozes e cereja.", p: 49.99, e: "🍌", img: "banana-split.jpg" },
+                { n: "Taça Ninho", d: "Doce de leite viçoso e ninho, trufa de leite ninho, 2 sabores de gelato e chantilly.", p: 34.99, e: "🥛", img: "taca-ninho.jpg" }
+            ],
+            "Shakes e cremô": [
                 { n: "Bela Milk", d: "Milk shake cremoso com gelato artesanal e chantilly. Morango, doce de leite, Ovomaltine ou Oreo.", p: 29.99, e: "🥤", img: "milk.jpg" },
                 { n: "Belari Cremô", d: "Copo cremoso em 5 sabores, como Amarena, Torta de limão e Ninho com Nutella.", p: 19.99, e: "🥤", img: "cremo.jpg" }
             ],
             "Fondue": [
-                { n: "Fondue", d: "4 opções de calda e 5 acompanhamentos (marshmallow, uva, morango, canudinho Belari e brownie).", p: 59.99, e: "🫕", img: "fondue.jpg" }
-            ],
-            "Bebidas e extras": [
-                { n: "Água", d: "Gelada.", p: 4.99, e: "💧", img: "agua.jpg" },
-                { n: "Refrigerante", d: "Lata.", p: 6.99, e: "🥤", img: "refri.jpg" },
-                { n: "Chantilly", d: "Adicional.", p: 6.99, e: "🍦", img: "chantilly.jpg" },
-                { n: "Calda", d: "Chocolate branco, ao leite ou doce de leite.", p: 6.99, e: "🍯", img: "calda.jpg" }
+                { n: "Fondue", d: "4 opções de calda e 5 acompanhamentos: marshmallow, uva, morango, canudinho Belari e brownie.", p: 59.99, e: "🫕", img: "fondue.jpg" }
             ]
         };
+        /* hours: all=[abre,fecha] todos os dias | wk=Seg-Sáb, sun=Domingo */
+        const UNITS = [
+            { n: "Osasco", sub: "Km 18", a: "Av. Sport Club Corinthians Paulista, 366 · Km 18, Osasco", uf: "SP", r: "gsp", h: { all: [13, 23] }, here: true },
+            { n: "Barueri", sub: "Vila São Jorge", a: "Av. Henriqueta Mendes Guerra, 446 · Vila São Jorge, Barueri", uf: "SP", r: "gsp", h: { all: [12, 23] } },
+            { n: "Cajamar", sub: "Anhanguera Parque Shopping", a: "Rua Jean Anastace Kovelis, 123 · Ipês (Polvilho), Cajamar", uf: "SP", r: "gsp", h: { all: [10, 22] } },
+            { n: "Granja Viana", sub: "Cotia", a: "Av. São Camilo, 469 · Granja Viana, Cotia", uf: "SP", r: "gsp", h: { all: [13, 23] } },
+            { n: "Embu das Artes", sub: "Tingidor", a: "Av. Elias Yazbek, 708 · Tingidor, Embu das Artes", uf: "SP", r: "gsp", h: { all: [11, 23] } },
+            { n: "Cantareira", sub: "Cantareira Norte Shopping", a: "Av. Raimundo P. Magalhães, 11001 · Cantareira, São Paulo", uf: "SP", r: "cap", h: { wk: [10, 22], sun: [12, 22] } },
+            { n: "Ipiranga", sub: "São Paulo", a: "Av. Nazaré, 545 · Ipiranga, São Paulo", uf: "SP", r: "cap", h: { all: [12, 23] } },
+            { n: "Limão", sub: "São Paulo", a: "Av. Casa Verde, 3527 · Bairro do Limão, São Paulo", uf: "SP", r: "cap", h: { all: [12, 22] } },
+            { n: "Santana", sub: "Shopping Partage Santana, 3º andar", a: "Shopping Partage Santana, 3º andar · São Paulo", uf: "SP", r: "cap", h: { wk: [10, 22], sun: [14, 22] } },
+            { n: "Vila Mariana", sub: "São Paulo", a: "Rua Domingos de Moraes, 241 · Vila Mariana, São Paulo", uf: "SP", r: "cap", h: { all: [12, 22] } },
+            { n: "Vila Olímpia", sub: "São Paulo", a: "Rua Gomes de Carvalho, 1099 · Vila Olímpia, São Paulo", uf: "SP", r: "cap", h: { all: [10, 20] } },
+            { n: "Campinas", sub: "Guarani", a: "Av. Princesa D'Oeste, 2002 · Guarani, Campinas", uf: "SP", r: "int", h: { all: [13, 23] } },
+            { n: "Ubá", sub: "Minas Gerais", a: "Rua Martinho Freire de Andrade, 25 (Loja 26) · Ubá", uf: "MG", r: "mg", h: { all: [10, 22] } },
+            { n: "Icaraí", sub: "Niterói", a: "Rua Ministro Otávio Kelly, 417 · Icaraí, Niterói", uf: "RJ", r: "rj", h: { all: [10, 22] } }
+        ];
+        const REGIONS = [["all", "Todas"], ["gsp", "Osasco e Grande SP"], ["cap", "São Paulo capital"], ["int", "Interior de SP"], ["mg", "Minas Gerais"], ["rj", "Rio de Janeiro"]];
 
-        /* ===== LINKS ===== */
-        document.querySelectorAll("[data-wa]").forEach(a => {
-            a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener";
-        });
-        document.querySelectorAll("[data-ifood]").forEach(a => {
-            a.href = IFOOD_URL; a.target = "_blank"; a.rel = "noopener";
-        });
-
-        /* ===== MENU DE VIDRO ===== */
+        /* ===== MENU DE VIDRO / NAV ===== */
         const nav = document.getElementById("nav");
         addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 30), { passive: true });
         const links = document.getElementById("links");
         document.getElementById("burger").onclick = () => links.classList.toggle("open");
         links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
 
-        /* ===== GELATO 3D ===== */
-        function renderGelato(el, colors, opts = {}) {
-            const base = opts.baseDelay ?? .5;
-            el.innerHTML = '<div class="floor"></div><div class="cone"></div>';
-            const n = colors.length;
-            colors.forEach((c, i) => {
-                const s = document.createElement("div");
-                s.className = "scoop";
-                s.style.setProperty("--c", c);
-                s.style.bottom = (150 + i * (n > 2 ? 92 : 100)) + "px";
-                s.style.zIndex = i + 1;
-                s.style.animationDelay = (base + i * .45) + "s";
-                s.style.width = s.style.height = (158 - i * 6) + "px";
-                el.appendChild(s);
-            });
-            // granulado final
-            if (n) {
-                const top = 150 + (n - 1) * (n > 2 ? 92 : 100) + 130;
-                const cols = ["#e0457b", "#6bbfb8", "#f6b93b", "#fff"];
-                for (let i = 0; i < 14; i++) {
-                    const sp = document.createElement("span");
-                    sp.className = "sprinkle";
-                    sp.style.cssText = `left:${90 + Math.random() * 60}px;bottom:${top + Math.random() * 26}px;background:${cols[i % 4]};transform:rotate(${Math.random() * 180}deg);animation-delay:${base + n * .45 + .2 + i * .04}s;z-index:20`;
-                    el.appendChild(sp);
-                }
+        /* ===== GELATO 3D: fatias empilhadas (esferas e cone de verdade, giram em 360°) ===== */
+        const R = 78, STEP = 113, CONE_H = 210, CONE_R = 68, SLICES = 9, RINGS = 48;
+        function el(cls, style) { const d = document.createElement("div"); d.className = cls; if (style) d.style.cssText = style; return d; }
+
+        function buildGelato(root, colors, animate = true) {
+            root.innerHTML = '<div class="shadow"></div>';
+            const sp = el("spinner"); root.appendChild(sp);
+
+            const cg = el("cg"); if (animate) cg.style.animation = "coneIn .9s cubic-bezier(.2,1.2,.3,1) both";
+            for (let k = 0; k < RINGS; k++) {
+                const t = k / (RINGS - 1), r = CONE_R * (1 - t) + 3, y = t * CONE_H;
+                cg.appendChild(el("cn", `width:${2 * r}px;height:${2 * r}px;margin:${-r}px 0 0 ${-r}px;top:${y}px;transform:rotateX(90deg);filter:brightness(${(0.82 + 0.22 * (1 - t)).toFixed(2)})`));
             }
+            sp.appendChild(cg);
+
+            colors.forEach((c, i) => {
+                const cy = -43 - STEP * i;
+                const g = el("sg", animate ? `animation:dropIn .9s cubic-bezier(.3,1.5,.4,1) ${(.55 + i * .5).toFixed(2)}s both` : "");
+                g.style.setProperty("--c", c);
+                for (let j = -SLICES; j <= SLICES; j++) {
+                    const z = j * (R / SLICES) * 0.985, r = Math.sqrt(R * R - z * z);
+                    g.appendChild(el("sl", `width:${2 * r}px;height:${2 * r}px;margin:${-r}px 0 0 ${-r}px;top:${cy}px;transform:translateZ(${z}px)`));
+                }
+                sp.appendChild(g);
+            });
+
+            if (colors.length) {
+                const n = colors.length, cy = -43 - STEP * (n - 1), cols = ["#e0457b", "#3f948d", "#f6b93b", "#ffffff"];
+                const sg = el("sg", animate ? `animation:dropIn .9s cubic-bezier(.3,1.5,.4,1) ${(.55 + (n - 1) * .5).toFixed(2)}s both` : "");
+                for (let i = 0; i < 18; i++) {
+                    const th = Math.random() * Math.PI * 2, ph = Math.random() * 0.95, rr = R + 1;
+                    const x = rr * Math.sin(ph) * Math.cos(th), z = rr * Math.sin(ph) * Math.sin(th), y = cy - rr * Math.cos(ph);
+                    const s = el("sp", `background:${cols[i % 4]};transform:translate3d(${x}px,${y}px,${z}px) rotateY(${-th * 57.3}deg) rotateZ(${Math.random() * 180}deg);animation-delay:${(animate ? .55 + n * .5 + .2 : 0) + i * .03}s`);
+                    sg.appendChild(s);
+                }
+                sp.appendChild(sg);
+            }
+            return sp;
         }
 
         /* Hero */
-        const heroG = document.getElementById("heroGelato");
-        let heroColors = ["#f08aa6", "#cfc3b6", "#6bbfb8"];
-        renderGelato(heroG, heroColors);
+        const heroRoot = document.getElementById("heroGelato");
+        let heroColors = ["#f08aa6", "#cfc3b6", "#a8c97a"];
+        buildGelato(heroRoot, heroColors);
         const dots = document.getElementById("heroDots");
-        FLAVORS.slice(0, 8).forEach(f => {
+        FLAVORS.slice(0, 10).forEach(f => {
             const d = document.createElement("button"); d.className = "dot"; d.style.setProperty("--c", f.c); d.title = f.n; d.setAttribute("aria-label", f.n);
-            d.onclick = () => { heroColors = [heroColors[1], heroColors[2], f.c]; renderGelato(heroG, heroColors, { baseDelay: 0 }); };
+            d.onclick = () => {
+                heroColors = [heroColors[1], heroColors[2], f.c];
+                heroRoot.querySelectorAll(".sg").forEach((g, i) => { if (heroColors[i]) g.style.setProperty("--c", heroColors[i]); });
+            };
             dots.appendChild(d);
         });
-        /* tilt 3D do hero */
+        /* inclinação com o mouse (o giro continua) */
         const stage = document.getElementById("heroStage");
         stage.addEventListener("mousemove", e => {
-            const r = stage.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-            heroG.classList.remove("float");
-            heroG.style.transform = `rotateY(${x * 38}deg) rotateX(${-y * 14}deg)`;
+            const r = stage.getBoundingClientRect(), y = (e.clientY - r.top) / r.height - .5;
+            heroRoot.style.transform = `rotateX(${-15 + y * -14}deg) scale(var(--s,1))`;
         });
-        stage.addEventListener("mouseleave", () => { heroG.style.transform = ""; heroG.classList.add("float") });
+        stage.addEventListener("mouseleave", () => heroRoot.style.transform = "");
 
-        /* ===== MONTADOR ===== */
-        let size = SIZES[1], picked = [];
-        const sizesEl = document.getElementById("sizes"), optsEl = document.getElementById("flavorOpts");
-        function drawSizes() {
-            sizesEl.innerHTML = "";
-            SIZES.forEach(s => {
-                const b = document.createElement("button"); b.className = "chip" + (s === size ? " on" : "");
-                b.textContent = `${s.label} · ${money(s.price)}`;
-                b.onclick = () => { size = s; picked = picked.slice(0, s.max); drawSizes(); drawFlavors(); update(); };
-                sizesEl.appendChild(b);
-            });
-            document.getElementById("limitTxt").textContent = `(até ${size.max})`;
-        }
+        /* ===== "VEJA O GELATO" (somente visual, sem pedido) ===== */
+        let picked = ["Morango", "Pistache"];
+        const optsEl = document.getElementById("flavorOpts"), selEl = document.getElementById("sel"), buildRoot = document.getElementById("buildGelato");
         function drawFlavors() {
             optsEl.innerHTML = "";
             FLAVORS.forEach(f => {
-                const on = picked.includes(f.n);
-                const b = document.createElement("button");
-                b.className = "chip" + (on ? " on" : ""); b.style.setProperty("--c", f.c);
-                b.innerHTML = `<i></i>${f.n}`;
-                b.disabled = !on && picked.length >= size.max;
-                b.onclick = () => { picked = on ? picked.filter(x => x !== f.n) : [...picked, f.n]; drawFlavors(); update(); };
+                const on = picked.includes(f.n), b = document.createElement("button");
+                b.className = "chip" + (on ? " on" : ""); b.style.setProperty("--c", f.c); b.innerHTML = `<i></i>${f.n}`;
+                b.disabled = !on && picked.length >= 3;
+                b.onclick = () => { picked = on ? picked.filter(x => x !== f.n) : [...picked, f.n]; drawFlavors(); redraw(); };
                 optsEl.appendChild(b);
             });
         }
-        const buildG = document.getElementById("buildGelato");
-        function update() {
+        function redraw() {
             const cols = picked.map(n => FLAVORS.find(f => f.n === n).c);
-            renderGelato(buildG, cols.length ? cols : ["#ffffff22"], { baseDelay: 0 });
-            if (!cols.length) buildG.querySelectorAll(".scoop,.sprinkle").forEach(e => e.style.opacity = .15);
-            document.getElementById("total").textContent = money(size.price);
+            const sp = buildGelato(buildRoot, cols, true);
+            sp.classList.toggle("paused", paused);
+            selEl.textContent = picked.length ? picked.join(" + ") : "Escolha um sabor para começar";
         }
-        document.getElementById("sendBuilder").onclick = () => {
-            if (!picked.length) { alert("Escolha pelo menos 1 sabor 😉"); return; }
-            const msg = `Olá! Quero pedir:\n• ${size.label} (${money(size.price)})\n• Sabores: ${picked.join(", ")}\n\nPedido feito pelo site.`;
-            window.open(waLink(msg), "_blank", "noopener");
+        let paused = false;
+        document.getElementById("spinBtn").onclick = e => {
+            paused = !paused; buildRoot.querySelector(".spinner").classList.toggle("paused", paused);
+            e.target.textContent = paused ? "▶ Girar" : "⏸ Pausar giro";
         };
-        drawSizes(); drawFlavors(); update();
+        document.getElementById("randBtn").onclick = () => {
+            const pool = [...FLAVORS].sort(() => Math.random() - .5).slice(0, 3).map(f => f.n);
+            picked = pool; drawFlavors(); redraw();
+        };
+        drawFlavors(); redraw();
 
         /* ===== CARDÁPIO ===== */
         const tabsEl = document.getElementById("tabs"), grid = document.getElementById("menuGrid");
         function drawMenu(cat) {
             grid.innerHTML = "";
             MENU[cat].forEach((it, i) => {
-                const c = document.createElement("article"); c.className = "card reveal in";
-                c.style.transitionDelay = (i * .05) + "s";
+                const c = document.createElement("article"); c.className = "card glass reveal in"; c.style.transitionDelay = (i * .05) + "s";
                 c.innerHTML = `
       <div class="ph"><span>${it.e}</span>
-        <img src="img/${it.img}" alt="${it.n} - Belari Osasco" loading="lazy" onerror="this.remove()"></div>
+        <img src="img/${it.img}" alt="${it.n} - Belari Gelato Artesanal Osasco" loading="lazy" onerror="this.remove()">
+        <span class="tag glass">no iFood</span></div>
       <div class="body"><h3>${it.n}</h3><p>${it.d}</p>
-        <div class="row"><span class="price">${money(it.p)}</span><button class="mini">Pedir</button></div></div>`;
-                c.querySelector(".mini").onclick = () => window.open(waLink(`Olá! Quero pedir: ${it.n} (${money(it.p)}). Pedido feito pelo site.`), "_blank", "noopener");
-                /* tilt 3D */
+        <div class="row">${SHOW_PRICES ? `<span class="price">${money(it.p)}</span>` : `<span style="font-size:.8rem;color:var(--muted)">Preço no iFood</span>`}
+        <button class="mini">Pedir no iFood</button></div></div>`;
+                c.querySelector(".mini").onclick = () => window.open(IFOOD_URL, "_blank", "noopener");
                 c.addEventListener("mousemove", e => {
                     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
                     c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
@@ -1244,14 +1653,79 @@
         });
         drawMenu(Object.keys(MENU)[0]);
 
-        /* ===== SABORES DO DIA ===== */
+        /* ===== SABORES ===== */
         const fl = document.getElementById("flavorList");
-        FLAVORS.forEach(f => { const s = document.createElement("span"); s.className = "fl"; s.style.setProperty("--c", f.c); s.innerHTML = `<i></i>${f.n}`; fl.appendChild(s) });
+        FLAVORS.forEach(f => { const s = document.createElement("span"); s.className = "fl glass"; s.style.setProperty("--c", f.c); s.innerHTML = `<i></i>${f.n}`; fl.appendChild(s) });
 
-        /* ===== REVEAL ===== */
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .15 });
-        document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+        /* ===== FAIXA ===== */
+        const track = document.getElementById("track");
+        const names = UNITS.map(u => `<span>${u.n}</span>`).join("");
+        track.innerHTML = names + names;
+
+        /* ===== REDE DE LOJAS ===== */
+        function nowSP() {
+            const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
+            const g = t => p.find(x => x.type === t).value;
+            return { sun: g("weekday") === "Sun", h: (parseInt(g("hour")) % 24) + parseInt(g("minute")) / 60 };
+        }
+        const range = (u, sun) => u.h.all || (sun ? u.h.sun : u.h.wk);
+        function isOpen(u) { const n = nowSP(), r = range(u, n.sun); return n.h >= r[0] && n.h < r[1] }
+        function hoursText(u) {
+            return u.h.all ? `${u.h.all[0]}h às ${u.h.all[1]}h · todos os dias`
+                : `Seg a Sáb ${u.h.wk[0]}h às ${u.h.wk[1]}h · Dom ${u.h.sun[0]}h às ${u.h.sun[1]}h`;
+        }
+        let region = "all", query = "";
+        const unitsEl = document.getElementById("units"), filtersEl = document.getElementById("filters");
+        REGIONS.forEach(([k, l], i) => {
+            const b = document.createElement("button"); b.className = "tab" + (i ? "" : " on"); b.textContent = l;
+            b.onclick = () => { filtersEl.querySelectorAll(".tab").forEach(t => t.classList.remove("on")); b.classList.add("on"); region = k; drawUnits(); };
+            filtersEl.insertBefore(b, document.getElementById("search"));
+        });
+        document.getElementById("search").addEventListener("input", e => { query = e.target.value.toLowerCase(); drawUnits() });
+        function drawUnits() {
+            unitsEl.innerHTML = "";
+            UNITS.filter(u => (region === "all" || u.r === region) && (u.n + u.sub + u.a).toLowerCase().includes(query)).forEach(u => {
+                const open = isOpen(u);
+                const c = document.createElement("article"); c.className = "unit glass" + (u.here ? " here" : "");
+                const q = encodeURIComponent(`Belari Gelato Artesanal ${u.n} ${u.a.replace(/·/g, ",")}`);
+                c.innerHTML = `
+      <h3>${u.n}<span class="state">${u.uf}</span></h3>
+      <span class="sub">${u.here ? "Esta é a unidade deste site · " : ""}${u.sub}</span>
+      <p>📍 ${u.a}</p><p>🕐 ${hoursText(u)}</p>
+      <span class="open ${open ? "yes" : "no"}">${open ? "Aberta agora" : "Fechada agora"}</span>
+      <a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Como chegar →</a>`;
+                unitsEl.appendChild(c);
+            });
+            if (!unitsEl.children.length) unitsEl.innerHTML = '<p style="color:var(--muted)">Nenhuma loja encontrada. Tente outro bairro ou cidade.</p>';
+        }
+        drawUnits();
+        document.getElementById("cLojas").dataset.to = UNITS.length;
+        document.getElementById("cEstados").dataset.to = new Set(UNITS.map(u => u.uf)).size;
+        document.getElementById("cAbertas").dataset.to = UNITS.filter(isOpen).length;
+
+        /* ===== CONTADORES + REVEAL ===== */
+        function countUp(n) {
+            const to = +n.dataset.to, t0 = performance.now();
+            (function tick(t) { const p = Math.min((t - t0) / 1200, 1); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick) })(t0);
+        }
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add("in"); e.target.querySelectorAll?.(".count").forEach(countUp); io.unobserve(e.target) }
+        }), { threshold: .15 });
+        document.querySelectorAll(".reveal:not(.in)").forEach(x => io.observe(x));
     </script>
 </body>
 
 </html>
+
+<!--
+===== robots.txt (salve na raiz do site) =====
+User-agent: *
+Allow: /
+Sitemap: https://www.SEU-DOMINIO.com.br/sitemap.xml
+ 
+===== sitemap.xml =====
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.SEU-DOMINIO.com.br/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+</urlset>
+-->
